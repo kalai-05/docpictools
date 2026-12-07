@@ -17,6 +17,17 @@ const config = (phase: string): NextConfig => {
       "\n⚠ NEXT_PUBLIC_SITE_URL is not set: canonical URLs, sitemap.xml and robots.txt will use http://localhost:3000. Set it to the public site URL before deploying.\n",
     );
   }
+  const siteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  if (
+    phase === PHASE_PRODUCTION_BUILD &&
+    siteVerification &&
+    !/^[A-Za-z0-9_-]{10,128}$/.test(siteVerification) &&
+    !/content\s*=/i.test(siteVerification)
+  ) {
+    console.warn(
+      "\n⚠ NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION doesn't look like a Search Console token, so no verification tag is added. Use the content value of the HTML tag.\n",
+    );
+  }
   const adClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
   if (phase === PHASE_PRODUCTION_BUILD && adClient && !/^ca-pub-\d{16}$/.test(adClient)) {
     console.warn(

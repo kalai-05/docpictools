@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ToastProvider } from "@/components/ui/toast";
 import { adsConfig } from "@/config/ads";
 import { siteConfig } from "@/config/site";
+import { verificationMetadata } from "@/lib/seo/verification";
 
 import "./globals.css";
 
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  // Google Search Console ownership tag, only when NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is set.
+  ...verificationMetadata(siteConfig.googleSiteVerification),
   // Lets AdSense verify site ownership on every page. The ad script itself only
   // loads on pages with an <AdSlot>, so ads can't appear on legal or error pages.
   ...(adsConfig.client ? { other: { "google-adsense-account": adsConfig.client } } : {}),
