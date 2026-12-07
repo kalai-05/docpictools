@@ -64,8 +64,8 @@ export default function PrivacyPage() {
           short-term server logs. It never includes your files.
         </p>
         <p>
-          If you email us, we receive your email address and whatever you write, and use them only
-          to reply to you.
+          If you contact us by email or phone, we receive your email address or phone number and
+          whatever you send us, and use them only to reply to you.
         </p>
       </section>
       <section>

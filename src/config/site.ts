@@ -21,6 +21,21 @@ function resolveContactEmail(): string | null {
 }
 
 /**
+ * Public contact phone number. Optional. Accepts digits with an optional
+ * leading "+" and spaces, dashes, dots or brackets, e.g. "+94 70 441 3832".
+ * Returns the text to show and a tel: link, or null when empty or invalid.
+ */
+export function parseContactPhone(
+  raw: string | undefined,
+): { display: string; href: string } | null {
+  const value = raw?.trim() ?? "";
+  if (!/^\+?[0-9(][0-9 ().-]*$/.test(value)) return null;
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) return null;
+  return { display: value, href: `tel:${value.startsWith("+") ? "+" : ""}${digits}` };
+}
+
+/**
  * Google Search Console "HTML tag" verification token. Optional. Accepts the
  * bare token or, if the whole tag was pasted, the content of
  * <meta name="google-site-verification" content="…">. Returns null when the
@@ -41,6 +56,7 @@ export const siteConfig = {
     "DocPicTools offers free online image and PDF utilities. Every file is processed locally in your browser, so your documents never leave your device.",
   url: resolveSiteUrl(),
   contactEmail: resolveContactEmail(),
+  contactPhone: parseContactPhone(process.env.NEXT_PUBLIC_CONTACT_PHONE),
   googleSiteVerification: parseGoogleSiteVerification(
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   ),

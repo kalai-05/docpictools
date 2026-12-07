@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/layout/content-page";
@@ -15,6 +15,7 @@ export const metadata = createPageMetadata({
 
 export default function ContactPage() {
   const email = siteConfig.contactEmail;
+  const phone = siteConfig.contactPhone;
 
   return (
     <ContentPage
@@ -22,18 +23,34 @@ export default function ContactPage() {
       description="Questions, feedback or an idea for a new tool? We'd like to hear from you."
     >
       <section>
-        <h2>Email</h2>
-        {email ? (
+        <h2>Get in touch</h2>
+        {email || phone ? (
           <>
             <p>
-              The quickest way to reach us is by email. We aim to reply within a few working days.
+              {email
+                ? "The quickest way to reach us is by email. We aim to reply within a few working days."
+                : "Call or message us and we'll get back to you within a few working days."}
             </p>
-            <p>
-              <a href={`mailto:${email}`} className="inline-flex items-center gap-2">
-                <Mail className="size-4" aria-hidden="true" />
-                {email}
-              </a>
-            </p>
+            <ul className="!list-none !pl-0">
+              {email ? (
+                <li>
+                  <a href={`mailto:${email}`} className="inline-flex items-center gap-2">
+                    <Mail className="size-4" aria-hidden="true" />
+                    <span className="sr-only">Email: </span>
+                    {email}
+                  </a>
+                </li>
+              ) : null}
+              {phone ? (
+                <li>
+                  <a href={phone.href} className="inline-flex items-center gap-2">
+                    <Phone className="size-4" aria-hidden="true" />
+                    <span className="sr-only">Phone: </span>
+                    {phone.display}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
           </>
         ) : (
           <Alert variant="info" title="Our contact address is on its way" className="mt-3">
